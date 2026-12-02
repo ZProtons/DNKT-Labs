@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}API Docs — BountyReplay #001{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>API Reference</h1>
+  <div class="sub">AcmeCorp User API — same docs the hunter found at <code>/docs</code>.</div>
+</div>
+
+<nav>
+  <a href="/">Lab</a>
+  <a href="/docs" class="active">API Docs</a>
+</nav>
+
+<div class="card">
+  <h2>Authentication</h2>
+  <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0.75rem;">
+    All endpoints require a Bearer token in the <code>Authorization</code> header.
+  </p>
+  <pre>Authorization: Bearer &lt;your-token&gt;</pre>
+</div>
+
+<div class="card">
+  <h2>GET /api/v1/users/{user_id}/profile</h2>
+  <p style="font-size:0.875rem; color:var(--muted); margin-bottom:0.75rem;">Returns the user's profile information.</p>
+  <pre>curl http://localhost:5020/api/v1/users/1/profile \
+  -H "Authorization: Bearer attacker-token-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"</pre>
+</div>
+
+<div class="card">
+  <h2>PUT /api/v1/users/{user_id}/profile</h2>
+  <p style="font-size:0.875rem; color:var(--muted); margin-bottom:0.75rem;">Update name, phone, or address. Email is read-only.</p>
+  <pre>curl -X PUT http://localhost:5020/api/v1/users/1/profile \
+  -H "Authorization: Bearer attacker-token-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "New Name", "phone": "+1-555-9999"}'</pre>
+</div>
+
+<div class="card">
+  <h2>GET /api/v1/users/{user_id}/orders</h2>
+  <p style="font-size:0.875rem; color:var(--muted); margin-bottom:0.75rem;">Returns the user's order history.</p>
+  <pre>curl http://localhost:5020/api/v1/users/1/orders \
+  -H "Authorization: Bearer attacker-token-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"</pre>
+</div>
+
+<div class="card">
+  <h2>GET /api/v1/users/{user_id}/payment-methods</h2>
+  <p style="font-size:0.875rem; color:var(--muted); margin-bottom:0.75rem;">Returns saved payment methods (card type, last 4, expiry).</p>
+  <pre>curl http://localhost:5020/api/v1/users/1/payment-methods \
+  -H "Authorization: Bearer attacker-token-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"</pre>
+</div>
+
+<div class="card">
+  <h2>GET /api/v1/users/{user_id}/support-tickets</h2>
+  <p style="font-size:0.875rem; color:var(--muted); margin-bottom:0.75rem;">Returns the user's support ticket history.</p>
+  <pre>curl http://localhost:5020/api/v1/users/1/support-tickets \
+  -H "Authorization: Bearer attacker-token-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"</pre>
+</div>
+
+<div class="card">
+  <h2>POST /api/v1/users/{user_id}/support-tickets</h2>
+  <p style="font-size:0.875rem; color:var(--muted); margin-bottom:0.75rem;">Create a support ticket on behalf of a user.</p>
+  <pre>curl -X POST http://localhost:5020/api/v1/users/1/support-tickets \
+  -H "Authorization: Bearer attacker-token-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" \
+  -H "Content-Type: application/json" \
+  -d '{"subject": "Password reset", "body": "Please reset my password."}'</pre>
+</div>
+
+<div class="card">
+  <h2>GET /api/v1/users/{user_id}/referral-code</h2>
+  <p style="font-size:0.875rem; color:var(--muted); margin-bottom:0.75rem;">Returns the user's referral code and usage count.</p>
+  <pre>curl http://localhost:5020/api/v1/users/1/referral-code \
+  -H "Authorization: Bearer attacker-token-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"</pre>
+</div>
+
+<div class="card">
+  <h2>GET /PUT /api/v1/users/{user_id}/notification-settings</h2>
+  <p style="font-size:0.875rem; color:var(--muted); margin-bottom:0.75rem;">Read or update notification preferences.</p>
+  <pre>curl -X PUT http://localhost:5020/api/v1/users/1/notification-settings \
+  -H "Authorization: Bearer attacker-token-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" \
+  -H "Content-Type: application/json" \
+  -d '{"email_marketing": 0, "sms_alerts": 1}'</pre>
+</div>
+
+<div class="card">
+  <h2>GET /api/v1/users/{user_id}/api-keys</h2>
+  <p style="font-size:0.875rem; color:var(--muted); margin-bottom:0.75rem;">Returns all API keys for the user.</p>
+  <pre>curl http://localhost:5020/api/v1/users/1/api-keys \
+  -H "Authorization: Bearer attacker-token-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"</pre>
+</div>
+
+<div class="card">
+  <h2>POST /api/v1/users/{user_id}/api-keys</h2>
+  <p style="font-size:0.875rem; color:var(--muted); margin-bottom:0.75rem;">Rotate all API keys for the user. <strong style="color:var(--red)">Irreversible.</strong></p>
+  <pre>curl -X POST http://localhost:5020/api/v1/users/1/api-keys \
+  -H "Authorization: Bearer attacker-token-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" \
+  -H "Content-Type: application/json" \
+  -d '{"label": "My Key"}'</pre>
+</div>
+{% endblock %}

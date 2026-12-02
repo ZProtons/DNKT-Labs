@@ -1,0 +1,8 @@
+services:
+  bounty-replay-001:
+    build: ./app
+    ports:
+      - "5020:5020"
+    environment:
+      FLAG: "FLAG{n0_0wn3rsh1p_ch3ck_1s_4ll_1t_t4k3s}"
+      SECRET_KEY: "change-me-in-production"

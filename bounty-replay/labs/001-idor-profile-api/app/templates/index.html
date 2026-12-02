@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}BountyReplay #001{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>IDOR on User Profile API</h1>
+  <div class="sub">Reproduce a real $1,200 bug bounty finding. No hints beyond what the original hunter had.</div>
+</div>
+
+<nav>
+  <a href="/" class="active">Lab</a>
+  <a href="/docs">API Docs</a>
+</nav>
+
+<div class="card">
+  <h2>The Original Finding</h2>
+  <div class="bounty-badge">💰 $1,200 awarded</div>
+  <p style="color:var(--muted); font-size:0.9rem; margin-bottom:0.75rem;">
+    A hunter found that <strong style="color:var(--text)">Acme Corp's</strong> user profile API verified authentication
+    but never checked ownership. Every user-scoped endpoint was affected.
+    The triage team found <strong style="color:var(--text)">7 vulnerable endpoints</strong> during their internal review —
+    the most critical being API key management, which allowed full account takeover.
+  </p>
+  <p style="font-size:0.85rem; color:var(--muted);">
+    Source writeup: <a href="https://hackingfordummies.com/articles/bb-writeup-idor-to-account-takeover/" target="_blank">hackingfordummies.com ↗</a>
+  </p>
+</div>
+
+<div class="card">
+  <h2>Your Mission</h2>
+  <ul class="steps">
+    <li>
+      <div>
+        <strong>Get your credentials</strong>
+        <p>You are the attacker. Your token is pre-issued. The victim is user ID 2.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong>Read the victim's profile</strong>
+        <p>Send a GET request to the profile endpoint using your token but the victim's user ID.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong>Modify the victim's profile</strong>
+        <p>Overwrite their name, phone, and address using a PUT request.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong>Escalate — read the API key</strong>
+        <p>Hit the API key endpoint for user ID 2. Read their production key.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong>Full ATO — rotate the API key</strong>
+        <p>POST to rotate the victim's key. Their integrations break. You own the account.</p>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Credentials</h2>
+  <pre>Attacker token (you):
+Bearer attacker-token-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+Attacker user ID: 1
+Victim user ID:   2
+
+Base URL: http://localhost:5020</pre>
+</div>
+
+<div class="card">
+  <h2>Vulnerable Endpoints</h2>
+  <table>
+    <thead>
+      <tr><th>Method</th><th>Endpoint</th><th>What you can steal / do</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="method">GET</span></td>
+        <td><code>/api/v1/users/2/profile</code></td>
+        <td>PII — name, email, phone, address + flag</td>
+      </tr>
+      <tr>
+        <td><span class="method">PUT</span></td>
+        <td><code>/api/v1/users/2/profile</code></td>
+        <td>Overwrite victim's name, phone, address</td>
+      </tr>
+      <tr>
+        <td><span class="method">GET</span></td>
+        <td><code>/api/v1/users/2/orders</code></td>
+        <td>Order history and amounts</td>
+      </tr>
+      <tr>
+        <td><span class="method">GET</span></td>
+        <td><code>/api/v1/users/2/payment-methods</code></td>
+        <td>Card type, last 4 digits, expiry</td>
+      </tr>
+      <tr>
+        <td><span class="method">GET</span></td>
+        <td><code>/api/v1/users/2/support-tickets</code></td>
+        <td>Private support conversations</td>
+      </tr>
+      <tr>
+        <td><span class="method">GET</span></td>
+        <td><code>/api/v1/users/2/referral-code</code></td>
+        <td>Steal referral code and usage count</td>
+      </tr>
+      <tr>
+        <td><span class="method">GET / PUT</span></td>
+        <td><code>/api/v1/users/2/notification-settings</code></td>
+        <td>Read and modify notification preferences</td>
+      </tr>
+      <tr>
+        <td><span class="method">GET</span></td>
+        <td><code>/api/v1/users/2/api-keys</code></td>
+        <td>Read victim's live API key <span class="vuln">⚠ CRITICAL</span></td>
+      </tr>
+      <tr>
+        <td><span class="method">POST</span></td>
+        <td><code>/api/v1/users/2/api-keys</code></td>
+        <td>Rotate victim's key — full ATO <span class="vuln">⚠ CRITICAL</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}
