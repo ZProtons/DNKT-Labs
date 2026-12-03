@@ -1,0 +1,9 @@
+services:
+  app:
+    build: ./app
+    ports:
+      - "5021:5021"
+    environment:
+      - FLAG=FLAG{r3s3t_t0k3n_1n_r3sp0ns3_cr1t1c4l_4t0}
+      - SECRET_KEY=dev-secret-do-not-use
+    restart: unless-stopped

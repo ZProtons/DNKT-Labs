@@ -1,0 +1,158 @@
+:root {
+  --bg:      #0d1117;
+  --surface: #161b22;
+  --border:  #21262d;
+  --accent:  #58a6ff;
+  --green:   #3fb950;
+  --red:     #f85149;
+  --yellow:  #d29922;
+  --purple:  #bc8cff;
+  --text:    #c9d1d9;
+  --muted:   #8b949e;
+  --code-bg: #0d1117;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem; }
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.topbar .brand { font-weight: 700; font-size: 1rem; color: var(--accent); }
+.topbar .sep   { color: var(--border); }
+.topbar .lab   { color: var(--muted); font-size: 0.875rem; }
+.topbar .pill  {
+  margin-left: auto;
+  background: rgba(248,81,73,.12);
+  border: 1px solid var(--red);
+  color: var(--red);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.65rem;
+  letter-spacing: 0.03em;
+}
+
+.hero { margin-top: 2rem; }
+.hero h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.4rem; }
+.hero .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.card h2 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.severity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(248,81,73,.1);
+  border: 1px solid var(--red);
+  color: var(--red);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.steps { list-style: none; counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  align-items: start;
+}
+.steps li::before {
+  content: counter(step);
+  background: var(--red);
+  color: #fff;
+  border-radius: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.steps li p { color: var(--muted); font-size: 0.875rem; margin-top: 0.2rem; }
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  white-space: pre;
+}
+code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.4em;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  color: var(--accent);
+}
+
+.vuln  { color: var(--red);    font-size: 0.75rem; font-weight: 700; }
+.note  { color: var(--yellow); font-size: 0.75rem; font-weight: 600; }
+.good  { color: var(--green);  font-size: 0.75rem; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.875rem; }
+th { color: var(--muted); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+tr:last-child td { border-bottom: none; }
+.method { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--yellow); }
+
+nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+nav a {
+  font-size: 0.875rem;
+  color: var(--muted);
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+nav a:hover, nav a.active { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+.highlight { color: var(--red); font-weight: 600; }
+.dim { color: var(--muted); }
